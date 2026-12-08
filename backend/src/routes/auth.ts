@@ -3,6 +3,7 @@ import { prisma } from "../lib/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../lib/jwtSecret";
+import { authMiddleware } from "../middlewares/auth";
 
 export const authRouter = Router();
 
@@ -70,7 +71,11 @@ authRouter.post("/login", async (req, res) => {
     return res.status(401).json({ error: "Email ou senha inválidos" });
   }
 
-  const token = jwt.sign({userId: user.id}, JWT_SECRET, {expiresIn: "5d"});
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "5d" });
 
-  res.json({ token })
+  res.json({ token });
+});
+
+authRouter.get("/me", authMiddleware, (req, res) => {
+  res.json({ userId: req.userId });
 });
