@@ -1,0 +1,17 @@
+name: Checar precos diariamente
+
+on:
+  schedule:
+    # Roda todo dia as 12:00 UTC (09:00 no horario de Brasilia, UTC-3)
+    - cron: "0 12 * * *"
+  workflow_dispatch: {}
+    # Permite rodar manualmente pela aba "Actions" do GitHub, para testar
+
+jobs:
+  check-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar rota de checagem de precos
+        run: |
+          curl -f -X POST "https://cacador-de-promocoes.onrender.com/jobs/check-prices" \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}"
