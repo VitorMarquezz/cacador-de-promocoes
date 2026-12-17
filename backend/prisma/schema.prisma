@@ -29,7 +29,7 @@ model Wishlist {
 model PriceHistory {
   id         String   @id @default(uuid())
   wishlistId String
-  wishlist   Wishlist @relation(fields: [wishlistId], references: [id])
+  wishlist   Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
   price      Float
   checkedAt  DateTime @default(now())
 }
