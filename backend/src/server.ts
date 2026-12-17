@@ -4,6 +4,7 @@ import { prisma } from "./lib/prisma";
 import { searchGames } from "./services/cheapshark";
 import { authRouter } from "./routes/auth";
 import { wishlistRouter } from "./routes/wishlist";
+import { jobsRouter } from "./routes/jobs";
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/auth", authRouter);
 app.use("/wishlist", wishlistRouter);
+app.use("/jobs", jobsRouter);
 
 app.get("/", (req, res) => {
   res.json({ status: "ok" });
