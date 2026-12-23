@@ -22,7 +22,7 @@ Aplicação web para acompanhar preços de jogos e receber alerta por e-mail qua
 ## O que o projeto faz
 
 - Busca preços de jogos em tempo real na API pública da [CheapShark](https://apidocs.cheapshark.com/).
-- Cadastro e login de usuário, com senha criptografada (bcrypt) e sessão via JWT.
+- Cadastro e login de usuário, com senha salva como hash (bcrypt) e sessão via JWT.
 - Lista de desejos pessoal: cada usuário salva jogos com um preço-alvo.
 - Checagem diária automática de preços (GitHub Actions, todo dia às 9h de Brasília) que grava o histórico de preços no banco e, quando o preço cai abaixo do alvo, envia um e-mail de alerta (via Resend).
 - A checagem é idempotente: rodar mais de uma vez no mesmo dia não duplica o histórico.
